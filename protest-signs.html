@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Protest Signs - Download & Print</title>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --red: #E63946;
+            --dark-red: #C1121F;
+            --black: #1A1A1A;
+            --white: #FEFEFE;
+            --gray: #4A4A4A;
+            --light-gray: #E8E8E8;
+            --yellow: #FFD166;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'IBM Plex Sans', sans-serif;
+            background: var(--white);
+            color: var(--black);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header {
+            background: var(--black);
+            color: var(--white);
+            padding: 2rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(230, 57, 70, 0.1) 10px,
+                rgba(230, 57, 70, 0.1) 20px
+            );
+            pointer-events: none;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 {
+            font-family: 'Anton', sans-serif;
+            font-size: 4rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+            animation: slideIn 0.6s ease-out;
+        }
+
+        .tagline {
+            font-size: 1.3rem;
+            color: var(--yellow);
+            font-weight: 600;
+            animation: slideIn 0.6s ease-out 0.2s backwards;
+        }
+
+        nav {
+            margin-top: 2rem;
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            animation: slideIn 0.6s ease-out 0.4s backwards;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border: 2px solid var(--red);
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        nav a:hover {
+            background: var(--red);
+            transform: translateY(-2px);
+        }
+
+        nav a.active {
+            background: var(--red);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Section Headers */
+        h2 {
+            font-family: 'Anton', sans-serif;
+            font-size: 2.5rem;
+            color: var(--black);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 2rem;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100px;
+            height: 4px;
+            background: var(--red);
+        }
+
+        h3 {
+            font-family: 'Anton', sans-serif;
+            font-size: 1.8rem;
+            color: var(--black);
+            text-transform: uppercase;
+            margin: 2rem 0 1rem;
+        }
+
+        /* Design Grid */
+        .designs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .design-card {
+            background: var(--white);
+            border: 3px solid var(--black);
+            box-shadow: 8px 8px 0 var(--red);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .design-card:hover {
+            transform: translate(-4px, -4px);
+            box-shadow: 12px 12px 0 var(--red);
+        }
+
+        .design-preview {
+            background: var(--light-gray);
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Anton', sans-serif;
+            font-size: 2rem;
+            text-align: center;
+            padding: 2rem;
+            border-bottom: 3px solid var(--black);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .design-preview::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: repeating-linear-gradient(
+                0deg,
+                transparent,
+                transparent 20px,
+                rgba(0, 0, 0, 0.03) 20px,
+                rgba(0, 0, 0, 0.03) 40px
+            );
+        }
+
+        .design-info {
+            padding: 1.5rem;
+        }
+
+        .design-title {
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .design-meta {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .download-btn {
+            display: inline-block;
+            background: var(--red);
+            color: var(--white);
+            padding: 0.75rem 1.5rem;
+            text-decoration: none;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            width: 100%;
+            text-align: center;
+        }
+
+        .download-btn:hover {
+            background: var(--dark-red);
+            transform: translateY(-2px);
+        }
+
+        /* Print Shop Finder */
+        .finder-section {
+            background: var(--light-gray);
+            border: 3px solid var(--black);
+            padding: 2rem;
+            margin-bottom: 3rem;
+            box-shadow: 8px 8px 0 var(--red);
+        }
+
+        .zip-input-group {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .zip-input {
+            flex: 1;
+            min-width: 200px;
+            padding: 1rem;
+            border: 3px solid var(--black);
+            font-size: 1rem;
+            font-family: 'IBM Plex Sans', sans-serif;
+            font-weight: 600;
+        }
+
+        .find-btn {
+            padding: 1rem 2rem;
+            background: var(--red);
+            color: var(--white);
+            border: 3px solid var(--black);
+            font-weight: 700;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            letter-spacing: 1px;
+        }
+
+        .find-btn:hover {
+            background: var(--dark-red);
+            transform: translateY(-2px);
+        }
+
+        .shops-results {
+            display: none;
+        }
+
+        .shops-results.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .shop-card {
+            background: var(--white);
+            border: 3px solid var(--black);
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .shop-name {
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+        }
+
+        .shop-detail {
+            margin: 0.5rem 0;
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .shop-detail strong {
+            min-width: 80px;
+            color: var(--red);
+            font-weight: 700;
+        }
+
+        .shop-link {
+            display: inline-block;
+            margin-top: 1rem;
+            color: var(--red);
+            text-decoration: none;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        .shop-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Guidelines Section */
+        .guideline-card {
+            background: var(--light-gray);
+            border-left: 6px solid var(--red);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .guideline-card h4 {
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 0.75rem;
+            text-transform: uppercase;
+        }
+
+        .guideline-card ul {
+            margin-left: 1.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .guideline-card li {
+            margin-bottom: 0.5rem;
+        }
+
+        .alert-box {
+            background: var(--yellow);
+            border: 3px solid var(--black);
+            padding: 1.5rem;
+            margin: 2rem 0;
+            box-shadow: 6px 6px 0 var(--red);
+        }
+
+        .alert-box strong {
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+        }
+
+        /* DIY Instructions */
+        .step-list {
+            counter-reset: step-counter;
+            list-style: none;
+            margin-left: 0;
+        }
+
+        .step-list li {
+            counter-increment: step-counter;
+            background: var(--light-gray);
+            border: 3px solid var(--black);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-left: 5rem;
+        }
+
+        .step-list li::before {
+            content: counter(step-counter);
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4rem;
+            background: var(--red);
+            color: var(--white);
+            font-family: 'Anton', sans-serif;
+            font-size: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-right: 3px solid var(--black);
+        }
+
+        .materials-list {
+            background: var(--light-gray);
+            border: 3px solid var(--black);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .materials-list h4 {
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            color: var(--red);
+        }
+
+        .materials-list ul {
+            margin-left: 1.5rem;
+        }
+
+        .materials-list li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Admin Panel */
+        .admin-form {
+            background: var(--light-gray);
+            border: 3px solid var(--black);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 8px 8px 0 var(--red);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 3px solid var(--black);
+            font-family: 'IBM Plex Sans', sans-serif;
+            font-size: 1rem;
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            background: var(--red);
+            color: var(--white);
+            padding: 1rem 2rem;
+            border: 3px solid var(--black);
+            font-weight: 700;
+            text-transform: uppercase;
+            cursor: pointer;
+            font-size: 1rem;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            background: var(--dark-red);
+            transform: translateY(-2px);
+        }
+
+        .success-message {
+            background: var(--yellow);
+            border: 3px solid var(--black);
+            padding: 1rem;
+            margin-bottom: 1rem;
+            display: none;
+            font-weight: 700;
+        }
+
+        .success-message.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--black);
+            color: var(--white);
+            padding: 2rem;
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        /* Tip Jar */
+        .tip-jar {
+            background: var(--light-gray);
+            border: 3px solid var(--black);
+            padding: 2rem;
+            margin: 3rem 0;
+            box-shadow: 8px 8px 0 var(--yellow);
+            text-align: center;
+        }
+
+        .tip-jar h3 {
+            margin-top: 0;
+            margin-bottom: 1rem;
+        }
+
+        .tip-jar p {
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .tip-options {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+        }
+
+        .tip-btn {
+            background: var(--white);
+            border: 3px solid var(--black);
+            padding: 1rem 1.5rem;
+            font-weight: 700;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-width: 100px;
+            font-family: 'Anton', sans-serif;
+            letter-spacing: 1px;
+        }
+
+        .tip-btn:hover {
+            background: var(--yellow);
+            transform: translateY(-2px);
+            box-shadow: 4px 4px 0 var(--red);
+        }
+
+        .tip-custom {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: center;
+            align-items: center;
+            margin-top: 1rem;
+        }
+
+        .tip-custom input {
+            width: 120px;
+            padding: 0.75rem;
+            border: 3px solid var(--black);
+            font-size: 1rem;
+            font-weight: 600;
+            font-family: 'IBM Plex Sans', sans-serif;
+        }
+
+        .tip-custom button {
+            background: var(--red);
+            color: var(--white);
+            border: 3px solid var(--black);
+            padding: 0.75rem 1.5rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        .tip-custom button:hover {
+            background: var(--dark-red);
+            transform: translateY(-2px);
+        }
+
+        .payment-methods {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 2px solid var(--gray);
+        }
+
+        .payment-method {
+            background: var(--white);
+            border: 3px solid var(--black);
+            padding: 1rem 1.5rem;
+            text-decoration: none;
+            color: var(--black);
+            font-weight: 700;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+        }
+
+        .payment-method:hover {
+            background: var(--yellow);
+            transform: translateY(-2px);
+            box-shadow: 4px 4px 0 var(--red);
+        }
+
+        .privacy-notice {
+            background: var(--light-gray);
+            border: 3px solid var(--black);
+            padding: 1.5rem;
+            margin: 2rem 0;
+            font-size: 0.9rem;
+        }
+
+        .privacy-notice strong {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+            text-transform: uppercase;
+            color: var(--red);
+        }
+
+        /* Animations */
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .tagline {
+                font-size: 1rem;
+            }
+
+            nav {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .designs-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .zip-input-group {
+                flex-direction: column;
+            }
+
+            .step-list li {
+                padding-left: 4rem;
+            }
+
+            .step-list li::before {
+                width: 3rem;
+                font-size: 1.5rem;
+            }
+
+            .tip-options {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .tip-btn {
+                width: 100%;
+            }
+
+            .tip-custom {
+                flex-direction: column;
+            }
+
+            .tip-custom input {
+                width: 100%;
+            }
+
+            .payment-methods {
+                flex-direction: column;
+            }
+
+            .payment-method {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>Free Protest Signs</h1>
+            <p class="tagline">Download, Print, Speak Up</p>
+            <nav>
+                <a href="#" data-page="home" class="nav-link active">Home</a>
+                <a href="#" data-page="print-shops" class="nav-link">Find Print Shops</a>
+                <a href="#" data-page="safety" class="nav-link">Safety Guidelines</a>
+                <a href="#" data-page="diy" class="nav-link">How to Assemble</a>
+                <a href="#" data-page="admin" class="nav-link">Add Design</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Home Page -->
+        <div id="home" class="page active">
+            <h2>Available Designs</h2>
+            
+            <div class="privacy-notice">
+                <strong>🔒 Your Privacy Matters</strong>
+                This website is completely anonymous. We don't track your visits, collect your data, or store any information about you. Download freely and exercise your rights with confidence.
+            </div>
+
+            <div class="designs-grid" id="designsGrid">
+                <!-- Designs will be dynamically loaded here -->
+            </div>
+        </div>
+
+        <!-- Print Shops Finder -->
+        <div id="print-shops" class="page">
+            <h2>Find Local Print Shops</h2>
+            
+            <div class="finder-section">
+                <p style="margin-bottom: 1.5rem; font-weight: 600;">Enter your zip code to find print shops near you that can print on corrugated plastic signs (also called coroplast or yard signs).</p>
+                
+                <div class="zip-input-group">
+                    <input type="text" id="zipInput" class="zip-input" placeholder="Enter ZIP Code" maxlength="5" pattern="[0-9]{5}">
+                    <button class="find-btn" onclick="findShops()">Find Shops</button>
+                </div>
+
+                <div id="shopsResults" class="shops-results"></div>
+            </div>
+
+            <div class="alert-box">
+                <strong>💡 Tip:</strong>
+                Call ahead to confirm they can print your design on corrugated plastic signs. Most shops can do this within 24-48 hours. Ask about pricing for 18"x24" or 24"x18" signs.
+            </div>
+        </div>
+
+        <!-- Safety Guidelines -->
+        <div id="safety" class="page">
+            <h2>Safe Protesting Guidelines</h2>
+
+            <div class="alert-box">
+                <strong>⚠️ Know Your Rights:</strong>
+                The First Amendment protects your right to peaceful protest on public property. However, laws vary by location. Research local regulations before participating in any demonstration.
+            </div>
+
+            <div class="guideline-card">
+                <h4>Before the Protest</h4>
+                <ul>
+                    <li>Research the protest organizers and their stated goals</li>
+                    <li>Know the planned route and assembly points</li>
+                    <li>Check local laws about permit requirements and gathering restrictions</li>
+                    <li>Tell someone you trust where you'll be and when you expect to return</li>
+                    <li>Charge your phone fully and consider bringing a backup battery</li>
+                    <li>Write a legal hotline number on your arm with permanent marker</li>
+                </ul>
+            </div>
+
+            <div class="guideline-card">
+                <h4>What to Bring</h4>
+                <ul>
+                    <li>Your protest sign and water bottle</li>
+                    <li>Photo ID (but leave unnecessary cards/documents at home)</li>
+                    <li>Cash for emergencies</li>
+                    <li>Any necessary medications</li>
+                    <li>Comfortable shoes and weather-appropriate clothing</li>
+                    <li>Snacks and additional water</li>
+                    <li>Face mask (for health and some prefer for privacy)</li>
+                </ul>
+            </div>
+
+            <div class="guideline-card">
+                <h4>During the Protest</h4>
+                <ul>
+                    <li>Stay aware of your surroundings at all times</li>
+                    <li>Follow instructions from peaceful protest organizers</li>
+                    <li>Remain calm and peaceful - violence undermines your message</li>
+                    <li>Stay hydrated and take breaks when needed</li>
+                    <li>If police give a dispersal order, you legally must leave</li>
+                    <li>Stick with groups for safety - there's safety in numbers</li>
+                    <li>Document everything with photos/video if you feel safe doing so</li>
+                </ul>
+            </div>
+
+            <div class="guideline-card">
+                <h4>Know Your Rights</h4>
+                <ul>
+                    <li>You have the right to protest peacefully on public property</li>
+                    <li>You have the right to photograph/record police in public</li>
+                    <li>You have the right to remain silent if questioned</li>
+                    <li>You have the right to refuse searches of your belongings</li>
+                    <li>You have the right to legal representation if arrested</li>
+                    <li>Police cannot confiscate your phone without a warrant</li>
+                </ul>
+            </div>
+
+            <div class="guideline-card">
+                <h4>Digital Security</h4>
+                <ul>
+                    <li>Use encrypted messaging apps for communications</li>
+                    <li>Consider using a VPN on your phone</li>
+                    <li>Be aware that cell phone location data can be tracked</li>
+                    <li>Disable biometric unlocking (use PIN/password instead)</li>
+                    <li>Back up important contacts and information before attending</li>
+                </ul>
+            </div>
+
+            <div class="alert-box">
+                <strong>🚨 Emergency Contacts:</strong>
+                Save these numbers before you go: Local legal support hotline, Emergency contact person, Local bail fund organizations
+            </div>
+        </div>
+
+        <!-- DIY Assembly Instructions -->
+        <div id="diy" class="page">
+            <h2>How to Assemble Your Sign</h2>
+
+            <p style="margin-bottom: 2rem; font-weight: 600;">Follow these steps to attach your printed corrugated plastic sign to a wooden post for easy carrying.</p>
+
+            <div class="materials-list">
+                <h4>Materials Needed:</h4>
+                <ul>
+                    <li>Your printed corrugated plastic sign (18"x24" or 24"x18")</li>
+                    <li>One 2"x2" wooden post, 4-6 feet long (available at hardware stores)</li>
+                    <li>Zip ties (4-6 medium or heavy-duty ties) OR</li>
+                    <li>Duct tape (heavy-duty, weather-resistant preferred)</li>
+                    <li>Optional: Sandpaper to smooth the post edges</li>
+                </ul>
+            </div>
+
+            <h3>Assembly Instructions</h3>
+
+            <ol class="step-list">
+                <li>
+                    <strong>Prepare the Post:</strong><br>
+                    If your 2"x2" post has rough edges or splinters, lightly sand them down with sandpaper. This will make it more comfortable to hold and prevent injuries. The post should be 4-6 feet long - measure it against your height to ensure comfortable carrying.
+                </li>
+
+                <li>
+                    <strong>Position Your Sign:</strong><br>
+                    Lay your printed corrugated plastic sign face-down on a clean, flat surface. Position the 2"x2" post vertically along the center back of the sign. The post should extend below the sign by at least 2-3 feet to serve as a handle, with a few inches extending above the top of the sign.
+                </li>
+
+                <li>
+                    <strong>Mark Attachment Points:</strong><br>
+                    Plan to attach the post at 3-4 points along the sign's height for maximum stability. For an 18"x24" sign, place attachment points near the top (2-3 inches from edge), middle, and bottom (2-3 inches from edge). Add a fourth point if your sign is particularly large.
+                </li>
+
+                <li>
+                    <strong>Method A - Using Zip Ties (Recommended):</strong><br>
+                    If your corrugated plastic sign has flutes (hollow channels), thread a zip tie through the flutes at each attachment point, wrap it around the post, and feed it back through the sign. Pull tight and trim excess. This creates a very secure hold. Use 4-6 heavy-duty zip ties for best results.
+                </li>
+
+                <li>
+                    <strong>Method B - Using Duct Tape:</strong><br>
+                    If zip ties won't work, use heavy-duty duct tape. Apply strips horizontally across the back of the sign and post at each attachment point. Use multiple layers for strength - at least 2-3 strips per point. Wrap the tape completely around the post and back onto the sign for maximum hold.
+                </li>
+
+                <li>
+                    <strong>Reinforce and Test:</strong><br>
+                    After attaching all points, test the stability by gently shaking the sign. If it wobbles, add additional zip ties or tape. You can also wrap one long strip of duct tape around the entire perimeter of the sign and post for extra reinforcement. Make sure all connections feel secure before heading out.
+                </li>
+
+                <li>
+                    <strong>Final Touches:</strong><br>
+                    Check that there are no sharp edges or loose pieces that could cause injury. If the bottom of your post is rough, you can wrap it with duct tape for a more comfortable grip. Consider adding a second layer of tape at the handle area for comfort during long events.
+                </li>
+            </ol>
+
+            <div class="alert-box">
+                <strong>⚡ Pro Tips:</strong>
+                • Make your sign the night before to allow any tape adhesive to fully set<br>
+                • Store flat in a dry place to prevent warping<br>
+                • In hot weather, corrugated plastic can become flexible - add extra support<br>
+                • Bring extra zip ties or tape to repairs at the event if needed<br>
+                • Two-sided signs? Print two signs and attach them back-to-back on the same post
+            </div>
+        </div>
+
+        <!-- Admin Panel -->
+        <div id="admin" class="page">
+            <h2>Add New Design</h2>
+
+            <div class="success-message" id="successMessage">
+                ✓ Design added successfully!
+            </div>
+
+            <form class="admin-form" id="addDesignForm" onsubmit="addDesign(event)">
+                <div class="form-group">
+                    <label for="designTitle">Design Title *</label>
+                    <input type="text" id="designTitle" required placeholder="e.g., Climate Justice Now">
+                </div>
+
+                <div class="form-group">
+                    <label for="designText">Sign Text *</label>
+                    <textarea id="designText" required placeholder="Main text that appears on the sign"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="designSize">Sign Size *</label>
+                    <input type="text" id="designSize" required placeholder="e.g., 18x24 inches" value="18x24 inches">
+                </div>
+
+                <div class="form-group">
+                    <label for="designCategory">Category</label>
+                    <input type="text" id="designCategory" placeholder="e.g., Climate, Justice, Healthcare">
+                </div>
+
+                <button type="submit" class="submit-btn">Add Design</button>
+            </form>
+
+            <div class="alert-box">
+                <strong>📝 Note:</strong>
+                This is a simplified admin interface. Designs are stored in browser localStorage and will persist for your browser only. For a production site, you would implement a proper backend database and PDF generation system.
+            </div>
+        </div>
+    </div>
+
+    <!-- Tip Jar Section -->
+    <div class="container">
+        <div class="tip-jar">
+            <h3>Support This Project</h3>
+            <p>This website is free, anonymous, and ad-free. If you find it useful and want to help keep it running or support the creation of more protest resources, consider leaving a tip. Every contribution helps!</p>
+            
+            <div class="tip-options">
+                <button class="tip-btn" onclick="handleTip(3)">$3</button>
+                <button class="tip-btn" onclick="handleTip(5)">$5</button>
+                <button class="tip-btn" onclick="handleTip(10)">$10</button>
+                <button class="tip-btn" onclick="handleTip(20)">$20</button>
+            </div>
+
+            <div class="tip-custom">
+                <span style="font-weight: 700;">Custom amount: $</span>
+                <input type="number" id="customTipAmount" min="1" step="1" placeholder="10">
+                <button onclick="handleCustomTip()">Give</button>
+            </div>
+
+            <div class="payment-methods">
+                <a href="#" class="payment-method" onclick="alert('In production, link to your Venmo account'); return false;">
+                    📱 Venmo
+                </a>
+                <a href="#" class="payment-method" onclick="alert('In production, link to your PayPal account'); return false;">
+                    💳 PayPal
+                </a>
+                <a href="#" class="payment-method" onclick="alert('In production, link to your Cash App account'); return false;">
+                    💵 Cash App
+                </a>
+                <a href="#" class="payment-method" onclick="alert('In production, display your crypto wallet address'); return false;">
+                    ₿ Crypto
+                </a>
+            </div>
+
+            <p style="margin-top: 1.5rem; font-size: 0.9rem; color: var(--gray);">
+                <strong>100% voluntary.</strong> All features remain completely free regardless of contribution.
+            </p>
+        </div>
+    </div>
+
+    <footer>
+        <p><strong>Free Protest Signs</strong> - Exercise Your First Amendment Rights</p>
+        <p style="margin-top: 1rem; font-size: 0.9rem;">No tracking. No data collection. No registration required.</p>
+        <p style="margin-top: 0.5rem; font-size: 0.8rem; opacity: 0.7;">This site does not collect, store, or share any personal information.</p>
+    </footer>
+
+    <script>
+        // Sample print shops database
+        const printShopsDatabase = {
+            // This is a simplified example - in production, you'd use a real database/API
+            '10001': [
+                {
+                    name: 'NYC Print Shop',
+                    address: '123 Main St, New York, NY 10001',
+                    phone: '(212) 555-0100',
+                    website: 'https://example.com',
+                    specialty: 'Corrugated plastic signs'
+                },
+                {
+                    name: 'Fast Signs Manhattan',
+                    address: '456 Broadway, New York, NY 10001',
+                    phone: '(212) 555-0200',
+                    website: 'https://example.com',
+                    specialty: 'Same-day printing available'
+                }
+            ],
+            '90210': [
+                {
+                    name: 'Beverly Hills Printing',
+                    address: '789 Rodeo Dr, Beverly Hills, CA 90210',
+                    phone: '(310) 555-0100',
+                    website: 'https://example.com',
+                    specialty: 'Custom yard signs'
+                },
+                {
+                    name: 'SignCraft LA',
+                    address: '321 Santa Monica Blvd, Beverly Hills, CA 90210',
+                    phone: '(310) 555-0200',
+                    website: 'https://example.com',
+                    specialty: 'Bulk discounts available'
+                }
+            ],
+            // Default shops for demonstration
+            'default': [
+                {
+                    name: 'FedEx Office',
+                    address: 'Multiple locations nationwide',
+                    phone: 'Check fedex.com for local number',
+                    website: 'https://www.fedex.com/office',
+                    specialty: 'Corrugated plastic signs, nationwide chain'
+                },
+                {
+                    name: 'Staples Print & Marketing',
+                    address: 'Multiple locations nationwide',
+                    phone: 'Check staples.com for local number',
+                    website: 'https://www.staples.com/printing',
+                    specialty: 'Print on demand, pickup in-store'
+                },
+                {
+                    name: 'Local Sign Shops',
+                    address: 'Search "corrugated plastic signs" + your city',
+                    phone: 'Varies by location',
+                    website: 'Use Google Maps to find nearby',
+                    specialty: 'Often better pricing than chains'
+                }
+            ]
+        };
+
+        // Sample designs - in production, these would be loaded from a database
+        const sampleDesigns = [
+            {
+                id: 1,
+                title: 'Climate Justice Now',
+                text: 'CLIMATE\nJUSTICE\nNOW',
+                size: '18x24 inches',
+                category: 'Climate'
+            },
+            {
+                id: 2,
+                title: 'Healthcare Is A Human Right',
+                text: 'HEALTHCARE\nIS A\nHUMAN RIGHT',
+                size: '18x24 inches',
+                category: 'Healthcare'
+            },
+            {
+                id: 3,
+                title: 'Science Not Silence',
+                text: 'SCIENCE\nNOT\nSILENCE',
+                size: '24x18 inches',
+                category: 'Science'
+            },
+            {
+                id: 4,
+                title: 'Protect Our Democracy',
+                text: 'PROTECT\nOUR\nDEMOCRACY',
+                size: '18x24 inches',
+                category: 'Democracy'
+            }
+        ];
+
+        // Initialize designs from localStorage or use samples
+        let designs = JSON.parse(localStorage.getItem('protestDesigns')) || sampleDesigns;
+
+        // Navigation
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const page = this.dataset.page;
+                
+                // Update active nav link
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Show selected page
+                document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+                document.getElementById(page).classList.add('active');
+            });
+        });
+
+        // Load designs
+        function loadDesigns() {
+            const grid = document.getElementById('designsGrid');
+            grid.innerHTML = '';
+            
+            designs.forEach(design => {
+                const card = document.createElement('div');
+                card.className = 'design-card';
+                card.innerHTML = `
+                    <div class="design-preview">${design.text.replace(/\n/g, '<br>')}</div>
+                    <div class="design-info">
+                        <div class="design-title">${design.title}</div>
+                        <div class="design-meta">Size: ${design.size} • Category: ${design.category || 'General'}</div>
+                        <button class="download-btn" onclick="downloadDesign(${design.id})">
+                            ⬇ Download PDF
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Download design (simulated)
+        function downloadDesign(id) {
+            const design = designs.find(d => d.id === id);
+            alert(`In a production version, this would download a PDF of "${design.title}".\n\nFor now, this is a demonstration. You would need to:\n1. Create actual PDF files for each design\n2. Store them on a server\n3. Link to them here\n\nConsider using tools like jsPDF or server-side PDF generation.`);
+        }
+
+        // Find print shops
+        function findShops() {
+            const zip = document.getElementById('zipInput').value;
+            const resultsDiv = document.getElementById('shopsResults');
+            
+            if (!/^\d{5}$/.test(zip)) {
+                alert('Please enter a valid 5-digit ZIP code');
+                return;
+            }
+            
+            // Get shops for this ZIP or use defaults
+            const shops = printShopsDatabase[zip] || printShopsDatabase['default'];
+            
+            resultsDiv.innerHTML = `<h3>Print Shops Near ${zip}</h3>`;
+            
+            shops.forEach(shop => {
+                const card = document.createElement('div');
+                card.className = 'shop-card';
+                card.innerHTML = `
+                    <div class="shop-name">${shop.name}</div>
+                    <div class="shop-detail"><strong>Address:</strong> ${shop.address}</div>
+                    <div class="shop-detail"><strong>Phone:</strong> ${shop.phone}</div>
+                    <div class="shop-detail"><strong>Specialty:</strong> ${shop.specialty}</div>
+                    <a href="${shop.website}" target="_blank" class="shop-link">Visit Website →</a>
+                `;
+                resultsDiv.appendChild(card);
+            });
+            
+            resultsDiv.classList.add('active');
+        }
+
+        // Add new design
+        function addDesign(e) {
+            e.preventDefault();
+            
+            const title = document.getElementById('designTitle').value;
+            const text = document.getElementById('designText').value;
+            const size = document.getElementById('designSize').value;
+            const category = document.getElementById('designCategory').value || 'General';
+            
+            const newDesign = {
+                id: designs.length > 0 ? Math.max(...designs.map(d => d.id)) + 1 : 1,
+                title,
+                text,
+                size,
+                category
+            };
+            
+            designs.push(newDesign);
+            localStorage.setItem('protestDesigns', JSON.stringify(designs));
+            
+            // Show success message
+            document.getElementById('successMessage').classList.add('active');
+            setTimeout(() => {
+                document.getElementById('successMessage').classList.remove('active');
+            }, 3000);
+            
+            // Reset form
+            document.getElementById('addDesignForm').reset();
+            
+            // Reload designs
+            loadDesigns();
+        }
+
+        // Initialize on load
+        loadDesigns();
+
+        // Tip jar functions
+        function handleTip(amount) {
+            // In production, this would integrate with a payment processor
+            alert(`Thank you for your support!\n\nIn a production version, this would process a $${amount} payment through your chosen payment provider (Stripe, PayPal, etc.).\n\nFor now, this is a demonstration.`);
+        }
+
+        function handleCustomTip() {
+            const amount = document.getElementById('customTipAmount').value;
+            if (!amount || amount <= 0) {
+                alert('Please enter a valid amount');
+                return;
+            }
+            handleTip(amount);
+        }
+    </script>
+</body>
+</html>
